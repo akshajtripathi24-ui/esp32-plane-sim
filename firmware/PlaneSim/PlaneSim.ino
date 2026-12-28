@@ -143,17 +143,22 @@ bool findMPU() {
   return false;
 }
 
-bool mpuBegin() {
-  uint8_t who = 0;
-  if (!findMPU()) return false;
-  if (!mpuRead(0x75, &who, 1)) return false;
-  Serial.printf("MPU6050 found, WHO_AM_I = 0x%02X\n", who);
+// Wakes the MPU6050 and sets it up. Also used again if it resets itself and falls asleep.
+void mpuConfig() {
   mpuWrite(0x6B, 0x01);  // wake up, clock from gyro X
   delay(50);
   mpuWrite(0x1A, 0x03);  // low-pass filter ~44 Hz (less wobble)
   mpuWrite(0x1B, 0x08);  // gyro +-500 deg/s
   mpuWrite(0x1C, 0x08);  // accel +-4 g
   mpuWrite(0x19, 0x04);  // 200 Hz sample rate
+}
+
+bool mpuBegin() {
+  uint8_t who = 0;
+  if (!findMPU()) return false;
+  if (!mpuRead(0x75, &who, 1)) return false;
+  Serial.printf("MPU6050 found, WHO_AM_I = 0x%02X\n", who);
+  mpuConfig();
   return true;
 }
 
@@ -197,6 +202,19 @@ void updateSensor() {
   float a[3], g[3];
   if (!readRaw(a, g)) { mpuOk = false; return; }
   mpuOk = true;
+  // A working MPU6050 always has a little noise. If every number stays exactly the same for half a second,
+  // it has reset itself (for example after a power blip from a loose wire) and is asleep: wake it up again.
+  static float la[3], lg[3];
+  static uint16_t same = 0;
+  bool eq = true;
+  for (int i = 0; i < 3; i++) { if (a[i] != la[i] || g[i] != lg[i]) eq = false; la[i] = a[i]; lg[i] = g[i]; }
+  same = eq ? same + 1 : 0;
+  if (same >= 100) {
+    Serial.println("MPU6050 stopped updating (it went to sleep): waking it up again.");
+    mpuConfig();
+    same = 0;
+    return;
+  }
   uint32_t now = micros();
   float dt = (now - lastMicros) / 1e6f;
   lastMicros = now;
