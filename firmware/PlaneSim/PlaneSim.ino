@@ -51,7 +51,7 @@ const IPAddress AP_IP(192, 168, 50, 1);   // the board's own Wi-Fi (its own rang
 
 WebServer server(80);
 WiFiServer wsServer(81);   // live data to the game (WebSocket)
-DNSServer dns;            // answers every name with the ESP32, so phones stay connected
+DNSServer dns;            // answers every name with the ESP32-S3, so phones stay connected
 
 // ---------- sensor state ----------
 float gyroBias[3] = {0, 0, 0};
@@ -130,7 +130,7 @@ bool findMPU() {
   for (uint8_t a = 1; a < 127; a++) if (answers(a)) { Serial.printf("0x%02X ", a); found++; }
   Serial.println(found ? "" : "none");
   // The MPU6050 board pulls its SDA and SCL up to 3.3 V, so a pin wired to them reads HIGH
-  // even with the ESP32's weak pull-down on. This shows which GPIOs the wires really touch.
+  // even with the ESP32-S3's weak pull-down on. This shows which GPIOs the wires really touch.
   Wire.end();
   Serial.print("GPIO pins connected to the MPU6050's SDA/SCL wires: ");
   int high = 0;

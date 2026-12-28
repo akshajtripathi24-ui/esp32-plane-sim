@@ -1,4 +1,4 @@
-# PlaneSim: ESP32 Flight Simulator ✈️
+# PlaneSim: ESP32-S3 Flight Simulator ✈️
 
 **My small end-of-year final project for 2026: a flight simulator you fly by tilting an MPU6050.**
 
@@ -22,7 +22,7 @@ The ESP32-S3 reads the sensor 200 times a second, joins your home Wi-Fi and serv
 - **Real crashes.** Hit a building and it snaps at that height: the top tips over on its broken edge, falls and shatters on the ground with a dust shockwave, and glass towers spray glass. The plane breaks into its real parts (body, wings, engines, tail), which tumble, bounce and burn. Fuel tanks go off a moment later, a smoke column drifts with the wind, and you hear the explosion. Water crashes splash, and hitting another plane blows up both. Restart rebuilds the city.
 - **Collision alerts.** "Caution: building close" within about 40 m, and "PULL UP!" with beeps and a red flashing edge when you'll hit a building or the ground in about 2 seconds.
 - **Cockpit view and full screen** (buttons, or the C and F keys).
-- **2-step controller setup.** Tilt the nose down, then the right wing down: the game works out how your sensor is mounted and saves it on the ESP32, so every browser and phone gets the same directions.
+- **2-step controller setup.** Tilt the nose down, then the right wing down: the game works out how your sensor is mounted and saves it on the ESP32-S3, so every browser and phone gets the same directions.
 - **Wi-Fi or USB.** The board joins your home Wi-Fi (and always makes its own network too, `PlaneSim-ESP32`). Over USB, Chrome and Edge can read the board directly with Web Serial.
 
 ## Parts
@@ -66,7 +66,7 @@ wYourWiFiName|YourPassword
 
 The board saves it (only on the board, never in the code) and restarts. The Serial Monitor then shows its address, for example `Connected! Open http://192.168.1.50  or  http://planesim.local`. Open that on any computer or phone on the same Wi-Fi. Send `w` on its own to forget the Wi-Fi.
 
-The board also makes its **own Wi-Fi network, always**, even while it's on your home Wi-Fi: join **PlaneSim-ESP32** (password `flyhigh123`) and open http://192.168.50.1. That's handy when your computer is on a different network (for example a 5 or 6 GHz one: the ESP32 itself only uses 2.4 GHz). Without saved Wi-Fi, that's the only network it makes.
+The board also makes its **own Wi-Fi network, always**, even while it's on your home Wi-Fi: join **PlaneSim-ESP32** (password `flyhigh123`) and open http://192.168.50.1. That's handy when your computer is on a different network (for example a 5 or 6 GHz one: the ESP32-S3 itself only uses 2.4 GHz). Without saved Wi-Fi, that's the only network it makes.
 
 ## Fly
 
@@ -75,7 +75,7 @@ The board also makes its **own Wi-Fi network, always**, even while it's on your 
 3. **Settings → Set up controller (2 steps)** the first time.
 4. Hold it level and press **Re-center** (or the board's BOOT button). Push the throttle up, tilt back to take off.
 
-**Save it:** your Wi-Fi and controller setup stay saved on the ESP32, even after you unplug it. Bookmark the game, or on a phone tap **Share → Add to Home Screen**. No Wi-Fi? Plug in USB, open the [website version of the game](https://akshajtripathi24-ui.github.io/esp32-plane-sim/play.html) in Chrome or Edge and click **Connect by USB**. (Browsers only allow USB on secure https pages, so the button only works on the website version. On the ESP32's own address you're already connected by Wi-Fi.)
+**Save it:** your Wi-Fi and controller setup stay saved on the ESP32-S3, even after you unplug it. Bookmark the game, or on a phone tap **Share → Add to Home Screen**. No Wi-Fi? Plug in USB, open the [website version of the game](https://akshajtripathi24-ui.github.io/esp32-plane-sim/play.html) in Chrome or Edge and click **Connect by USB**. (Browsers only allow USB on secure https pages, so the button only works on the website version. On the ESP32-S3's own address you're already connected by Wi-Fi.)
 
 **Keyboard:** W A S D (or the arrow keys) to fly, Q/E throttle, C cockpit view, F full screen.
 
