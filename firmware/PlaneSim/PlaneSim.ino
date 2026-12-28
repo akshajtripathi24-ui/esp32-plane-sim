@@ -46,7 +46,8 @@ const float ALPHA = 0.98;             // complementary filter: how much to trust
 // bit 0 = swap pitch and roll, bit 1 = flip left/right, bit 2 = flip climb/dive. The game's 2-step setup sets it.
 uint8_t mapBits = 0b010;
 Preferences prefs;
-bool apMode = false;          // true = the board made its own Wi-Fi (no home Wi-Fi saved, or it couldn't join)
+bool apMode = false;          // true = only the board's own Wi-Fi is on (no home Wi-Fi saved, or it couldn't join)
+const IPAddress AP_IP(192, 168, 50, 1);   // the board's own Wi-Fi (its own range, so it never clashes with a home network)
 
 WebServer server(80);
 WiFiServer wsServer(81);   // live data to the game (WebSocket)
@@ -381,7 +382,7 @@ void setup() {
   // 1) Join the home Wi-Fi if one is saved on the board (sent once over USB, never stored in the code)
   String ssid = prefs.getString("ssid", ""), pass = prefs.getString("pass", "");
   if (ssid.length()) {
-    WiFi.mode(WIFI_STA);
+    WiFi.mode(WIFI_AP_STA);   // home Wi-Fi AND the board's own network, at the same time
     WiFi.setSleep(false);   // no Wi-Fi power saving: steadier connection
     WiFi.setHostname("planesim");
     WiFi.begin(ssid.c_str(), pass.c_str());
@@ -392,13 +393,14 @@ void setup() {
   if (WiFi.status() == WL_CONNECTED) {
     Serial.printf("Connected! Open http://%s  or  http://planesim.local\n", WiFi.localIP().toString().c_str());
   } else {
-    // 2) Otherwise make its own Wi-Fi network
     apMode = true;
-    WiFi.mode(WIFI_AP);
-    WiFi.softAP(AP_SSID, AP_PASS);
-    WiFi.setSleep(false);
-    Serial.printf("Wi-Fi \"%s\" ready. Open http://%s\n", AP_SSID, WiFi.softAPIP().toString().c_str());
+    WiFi.mode(WIFI_AP);   // no home Wi-Fi: stop trying, just make its own network
   }
+  // 2) Its own Wi-Fi network is always on too, so any phone or computer can join it directly
+  WiFi.softAPConfig(AP_IP, AP_IP, IPAddress(255, 255, 255, 0));
+  WiFi.softAP(AP_SSID, AP_PASS);
+  WiFi.setSleep(false);
+  Serial.printf("Its own Wi-Fi \"%s\" (password %s) is on too: join it and open http://%s\n", AP_SSID, AP_PASS, WiFi.softAPIP().toString().c_str());
   MDNS.begin("planesim");
   MDNS.addService("http", "tcp", 80);
 
@@ -415,12 +417,12 @@ void setup() {
   server.begin();
   wsServer.begin();
   wsServer.setNoDelay(true);
-  if (apMode) dns.start(53, "*", WiFi.softAPIP());
+  dns.start(53, "*", WiFi.softAPIP());   // on the board's own Wi-Fi, every web address opens the game
 }
 
 void loop() {
   server.handleClient();
-  if (apMode) dns.processNextRequest();
+  dns.processNextRequest();
   wsLoop();
 
   static uint32_t lastRead = 0;

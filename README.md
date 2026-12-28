@@ -23,7 +23,7 @@ The ESP32-S3 reads the sensor 200 times a second, joins your home Wi-Fi and serv
 - **Collision alerts.** "Caution: building close" within about 40 m, and "PULL UP!" with beeps and a red flashing edge when you'll hit a building or the ground in about 2 seconds.
 - **Cockpit view and full screen** (buttons, or the C and F keys).
 - **2-step controller setup.** Tilt the nose down, then the right wing down: the game works out how your sensor is mounted and saves it on the ESP32, so every browser and phone gets the same directions.
-- **Wi-Fi or USB.** The board joins your home Wi-Fi (or makes its own network, `PlaneSim-ESP32`, if it can't). Over USB, Chrome and Edge can read the board directly with Web Serial.
+- **Wi-Fi or USB.** The board joins your home Wi-Fi (and always makes its own network too, `PlaneSim-ESP32`). Over USB, Chrome and Edge can read the board directly with Web Serial.
 
 ## Parts
 
@@ -66,7 +66,7 @@ wYourWiFiName|YourPassword
 
 The board saves it (only on the board, never in the code) and restarts. The Serial Monitor then shows its address, for example `Connected! Open http://192.168.1.50  or  http://planesim.local`. Open that on any computer or phone on the same Wi-Fi. Send `w` on its own to forget the Wi-Fi.
 
-Without saved Wi-Fi, it makes its own network: join **PlaneSim-ESP32** (password `flyhigh123`) and open http://192.168.4.1.
+The board also makes its **own Wi-Fi network, always**, even while it's on your home Wi-Fi: join **PlaneSim-ESP32** (password `flyhigh123`) and open http://192.168.50.1. That's handy when your computer is on a different network (for example a 5 or 6 GHz one: the ESP32 itself only uses 2.4 GHz). Without saved Wi-Fi, that's the only network it makes.
 
 ## Fly
 
