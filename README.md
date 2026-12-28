@@ -12,7 +12,7 @@ The ESP32-S3 reads the sensor 200 times a second, joins your home Wi-Fi and serv
 
 ![A crash: the fireball and the plane breaking apart](images/crash.jpg)
 
-- 🎮 **Play it in your browser** (keyboard, or your own sensor over USB): https://akshajtripathi24-ui.github.io/esp32-plane-sim/play.html
+- 🎮 **Play it in your browser** (W A S D or arrow keys, Q/E throttle, or your own sensor over USB): https://akshajtripathi24-ui.github.io/esp32-plane-sim/play.html
 - 📖 **Project page, with the build log:** https://akshajtripathi24-ui.github.io/esp32-plane-sim/
 
 ## Features
