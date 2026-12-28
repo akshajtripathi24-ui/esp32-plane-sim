@@ -50,10 +50,11 @@ Only the side of the ESP32-S3 with the 3V3 pins is used, so it works when the bo
 
 ## Upload
 
-1. Install the **esp32** board package (3.x) by Espressif in the Arduino IDE. No other libraries are needed.
-2. Open `firmware/PlaneSim/PlaneSim.ino`. The game is in `page.h`, the second tab, and it's uploaded with the sketch in one go.
-3. **Tools:** Board **ESP32S3 Dev Module**, USB CDC On Boot **Enabled**, PSRAM **Disabled**. A different ESP32-S3 board setting can number the pins differently, so the sensor isn't found.
-4. Click **Upload**, then open the Serial Monitor at **115200**.
+1. Get the code: on this page click **Code → Download ZIP**, and unzip it. Install the free [Arduino IDE](https://www.arduino.cc/en/software) if you don't have it.
+2. In **Boards Manager**, install the **esp32** board package (3.x) by Espressif in the Arduino IDE. No other libraries are needed.
+3. Open `firmware/PlaneSim/PlaneSim.ino`. The game is in `page.h`, the second tab, and it's uploaded with the sketch in one go.
+4. **Tools:** Board **ESP32S3 Dev Module**, USB CDC On Boot **Enabled**, PSRAM **Disabled**. A different ESP32-S3 board setting can number the pins differently, so the sensor isn't found.
+5. Click **Upload**, then open the Serial Monitor at **115200**.
 
 ## Connect it to your Wi-Fi (once)
 
@@ -73,6 +74,10 @@ Without saved Wi-Fi, it makes its own network: join **PlaneSim-ESP32** (password
 2. Open the game. The status bar should say **"MPU6050 controller connected (50/s)"**.
 3. **Settings → Set up controller (2 steps)** the first time.
 4. Hold it level and press **Re-center** (or the board's BOOT button). Push the throttle up, tilt back to take off.
+
+**Save it:** your Wi-Fi and controller setup stay saved on the ESP32, even after you unplug it. Bookmark the game, or on a phone tap **Share → Add to Home Screen**. No Wi-Fi? Plug in USB, open the game in Chrome or Edge and click **Connect by USB**.
+
+**Keyboard:** W A S D (or the arrow keys) to fly, Q/E throttle, C cockpit view, F full screen.
 
 ## How it works
 
