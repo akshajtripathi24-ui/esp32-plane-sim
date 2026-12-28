@@ -17,6 +17,7 @@ The ESP32-S3 reads the sensor 200 times a second, joins your home Wi-Fi and serv
 
 - **The sensor is the controller.** A complementary filter blends the gyroscope (smooth, but it drifts) and the accelerometer (knows which way is down, but it's jumpy): 98% / 2%.
 - **Fly in any direction.** Hold a tilt and the plane keeps rotating, like a real control stick. Easy mode (in Settings) levels the wings for you.
+- **Real crashes.** Hit a building and it collapses from the top down into rubble, with chunks flying, dust, fire and smoke. The plane breaks into its pieces, which spin, fall and bounce. Water crashes splash, and hitting another plane blows up both. Restart rebuilds the city.
 - **Collision alerts.** "Caution: building close" within about 40 m, and "PULL UP!" with beeps and a red flashing edge when you'll hit a building or the ground in about 2 seconds.
 - **Cockpit view and full screen** (buttons, or the C and F keys).
 - **2-step controller setup.** Tilt the nose down, then the right wing down: the game works out how your sensor is mounted and saves it on the ESP32, so every browser and phone gets the same directions.
