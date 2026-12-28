@@ -10,6 +10,8 @@ The ESP32-S3 reads the sensor 200 times a second, joins your home Wi-Fi and serv
 
 ![PlaneSim flying over the city](images/city.jpg)
 
+![A crash: the fireball and the plane breaking apart](images/crash.jpg)
+
 - 🎮 **Play it in your browser** (keyboard, or your own sensor over USB): https://akshajtripathi24-ui.github.io/esp32-plane-sim/play.html
 - 📖 **Project page, with the build log:** https://akshajtripathi24-ui.github.io/esp32-plane-sim/
 
@@ -77,7 +79,7 @@ Without saved Wi-Fi, it makes its own network: join **PlaneSim-ESP32** (password
 - `firmware/PlaneSim/PlaneSim.ino`: reads the MPU6050 over I²C, runs the filter, serves the game (port 80) and streams the angles over a WebSocket (port 81) at 50 updates a second. It also prints them over USB for Web Serial.
 - `firmware/PlaneSim/page.html`: the game. `page.h` is the same file packed for the Arduino IDE: after editing `page.html`, run `python tools/make_page_h.py`.
 
-The full build log (10 problems and how I fixed them) is on the [project page](https://akshajtripathi24-ui.github.io/esp32-plane-sim/#log).
+The full build log (14 problems and how I fixed them) is on the [project page](https://akshajtripathi24-ui.github.io/esp32-plane-sim/#log).
 
 ## License
 
