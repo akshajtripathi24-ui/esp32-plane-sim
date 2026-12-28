@@ -30,7 +30,7 @@ The ESP32-S3 reads the sensor 200 times a second, joins your home Wi-Fi and serv
 | Part | Notes |
 |---|---|
 | ESP32-S3 dev board (DevKitC-1 style) | [Amazon](https://www.amazon.com/dp/B0H7HQJ4NW) |
-| MPU6050 (GY-521) module | With its header pins soldered |
+| MPU6050 (GY-521) module, pre-soldered | [Amazon](https://www.amazon.com/dp/B0FDKQQJ7Z), pins already soldered on |
 | Breadboard and 4 jumper wires | Longer wires let you hold the MPU6050 like a controller |
 | USB-C cable | Into the port labelled COM / UART |
 
