@@ -75,7 +75,7 @@ Without saved Wi-Fi, it makes its own network: join **PlaneSim-ESP32** (password
 3. **Settings → Set up controller (2 steps)** the first time.
 4. Hold it level and press **Re-center** (or the board's BOOT button). Push the throttle up, tilt back to take off.
 
-**Save it:** your Wi-Fi and controller setup stay saved on the ESP32, even after you unplug it. Bookmark the game, or on a phone tap **Share → Add to Home Screen**. No Wi-Fi? Plug in USB, open the game in Chrome or Edge and click **Connect by USB**.
+**Save it:** your Wi-Fi and controller setup stay saved on the ESP32, even after you unplug it. Bookmark the game, or on a phone tap **Share → Add to Home Screen**. No Wi-Fi? Plug in USB, open the [website version of the game](https://akshajtripathi24-ui.github.io/esp32-plane-sim/play.html) in Chrome or Edge and click **Connect by USB**. (Browsers only allow USB on secure https pages, so the button only works on the website version. On the ESP32's own address you're already connected by Wi-Fi.)
 
 **Keyboard:** W A S D (or the arrow keys) to fly, Q/E throttle, C cockpit view, F full screen.
 
