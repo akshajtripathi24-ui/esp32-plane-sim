@@ -29,10 +29,12 @@ The ESP32-S3 reads the sensor 200 times a second, joins your home Wi-Fi and serv
 
 | Part | Notes |
 |---|---|
-| ESP32-S3 dev board (DevKitC-1 style) | [Amazon](https://www.amazon.com/dp/B0H7HQJ4NW) |
-| MPU6050 (GY-521) module, pre-soldered | [Amazon](https://www.amazon.com/dp/B0FDKQQJ7Z), pins already soldered on |
-| Breadboard and 4 jumper wires | Longer wires let you hold the MPU6050 like a controller |
-| USB-C cable | Into the port labelled COM / UART |
+| ESP32-S3 dev board (DevKitC-1 style) | [Amazon](https://www.amazon.com/dp/B0H7HQJ4NW), comes with a USB-C cable |
+| MPU6050 (GY-521) module, pre-soldered | [Amazon](https://www.amazon.com/dp/B0HQMVZBFL), pins already soldered on |
+| 4 female-to-female jumper wires | [Amazon](https://www.amazon.com/dp/B0BRTJQGS6). Plug them straight from the sensor to the board, so you don't need a breadboard. The 20 cm wires let you hold the MPU6050 like a controller |
+| USB-C cable | Comes with the board. Into the port labelled COM / UART |
+
+About $23 in parts (Amazon prices on Dec 29, 2026: board $11.99, sensor $6.64, wires $4.59). I used a breadboard in my build, but you don't need one.
 
 ## Wiring (4 wires, one side of the board)
 
